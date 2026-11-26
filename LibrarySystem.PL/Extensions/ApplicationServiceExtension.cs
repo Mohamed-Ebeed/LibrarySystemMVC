@@ -1,3 +1,5 @@
+using LibrarySystem.BLL.Implementations;
+using LibrarySystem.BLL.Interfaces;
 using LibrarySystem.DAL.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,6 +13,8 @@ namespace LibrarySystem.PL.Extensions
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
             });
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
         }

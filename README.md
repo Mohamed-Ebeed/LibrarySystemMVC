@@ -1,11 +1,10 @@
-# Session 1 - MVC Intro + N-Tier Architecture
+# Session 2 - Generic Repository + Unit Of Work
 
-Library System in ASP.NET Core MVC with 3 layers:
-- **LibrarySystem.DAL**: models (BaseEntity, Author, Book, ApplicationUser) + ApplicationDbContext (IdentityDbContext) + migration
-- **LibrarySystem.BLL**: business layer (references DAL)
-- **LibrarySystem.PL**: MVC project (references BLL), services registered in ApplicationServiceExtension
-- Author 1 => * Book
+Builds on Session 1 and adds in the BLL:
+- IGenericRepository<T> / GenericRepository<T> (no SaveChanges inside)
+- IAuthorRepository / AuthorRepository
+- IUnitOfWork / UnitOfWork with Lazy repositories and one SaveChangesAsync
+- UnitOfWork registered as Scoped
 
 ## Run
-1. `Update-Database` (Default project: LibrarySystem.DAL, startup: LibrarySystem.PL)
-2. Run LibrarySystem.PL
+`Update-Database` then run LibrarySystem.PL
