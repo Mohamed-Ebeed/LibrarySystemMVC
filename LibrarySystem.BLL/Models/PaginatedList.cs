@@ -28,5 +28,9 @@ namespace LibrarySystem.BLL.Models
                 pageIndex,
                 pageSize);
         }
+
+        // when the items are already one page (like after mapping to view models)
+        public static PaginatedList<T> Create(IEnumerable<T> items, int totalCount, int pageIndex, int pageSize)
+            => new PaginatedList<T>(items, totalCount, pageIndex, pageSize);
     }
 }

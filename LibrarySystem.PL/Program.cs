@@ -9,7 +9,6 @@ namespace LibrarySystem.PL
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
             builder.Services.AddServices(builder.Configuration);
 
             var app = builder.Build();

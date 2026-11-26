@@ -1,11 +1,12 @@
-# Session 3 - Service Layer, Result, Pagination, Authors views
+# Session 4 - Edit / Delete, Book Repository + Service, AutoMapper
 
-Builds on Session 2 and adds:
-- Result<T> and PaginatedList<T> in BLL/Models
-- IAuthorService / AuthorService (uses the UnitOfWork)
-- AuthorsController: Index (with pagination), Create, Details
-- Views + _ButtonsPartial, Font Awesome icons, Authors link in the navbar
-- GlobalUsing files
+Builds on Session 3 and adds:
+- Authors Edit + Delete (can't delete an author that has books)
+- IBookRepository / BookRepository (search by title or ISBN, Include Author)
+- IBookService / BookService, Books added to the UnitOfWork
+- BookViewModel + AutoMapper BookProfile
+- BooksController Index with search + pagination
+- AddControllersWithViews moved into the extension method
 
 ## Run
 `Update-Database` then run LibrarySystem.PL

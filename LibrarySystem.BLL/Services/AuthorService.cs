@@ -55,6 +55,10 @@ namespace LibrarySystem.BLL.Services
             if (!result.Succeeded || result.Data is null)
                 return result;
 
+            // don't leave books without an author
+            if (await _unitOfWork.Books.AnyForAuthorAsync(id))
+                return Result<Author>.Failure("Can't delete this author because he has books. Delete his books first.");
+
             _unitOfWork.Authors.Delete(result.Data);
             await _unitOfWork.SaveChangesAsync();
             return result;
