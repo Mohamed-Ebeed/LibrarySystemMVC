@@ -1,12 +1,11 @@
-# Session 4 - Edit / Delete, Book Repository + Service, AutoMapper
+# Session 5 - File Upload + Partial Views
 
-Builds on Session 3 and adds:
-- Authors Edit + Delete (can't delete an author that has books)
-- IBookRepository / BookRepository (search by title or ISBN, Include Author)
-- IBookService / BookService, Books added to the UnitOfWork
-- BookViewModel + AutoMapper BookProfile
-- BooksController Index with search + pagination
-- AddControllersWithViews moved into the extension method
+Builds on Session 4 and adds:
+- Utilities/DocumentSettings: upload / delete files in wwwroot/Files/Images (jpg, png, webp, max 2 MB)
+- Books Create with cover image + authors drop down (SelectList in ViewBag)
+- Books Details
+- Partial views: CreateEditPartial, DetailsDeletePartial
+- Cover image in the books table
 
 ## Run
 `Update-Database` then run LibrarySystem.PL
