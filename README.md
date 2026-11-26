@@ -1,10 +1,11 @@
-# Session 2 - Generic Repository + Unit Of Work
+# Session 3 - Service Layer, Result, Pagination, Authors views
 
-Builds on Session 1 and adds in the BLL:
-- IGenericRepository<T> / GenericRepository<T> (no SaveChanges inside)
-- IAuthorRepository / AuthorRepository
-- IUnitOfWork / UnitOfWork with Lazy repositories and one SaveChangesAsync
-- UnitOfWork registered as Scoped
+Builds on Session 2 and adds:
+- Result<T> and PaginatedList<T> in BLL/Models
+- IAuthorService / AuthorService (uses the UnitOfWork)
+- AuthorsController: Index (with pagination), Create, Details
+- Views + _ButtonsPartial, Font Awesome icons, Authors link in the navbar
+- GlobalUsing files
 
 ## Run
 `Update-Database` then run LibrarySystem.PL
