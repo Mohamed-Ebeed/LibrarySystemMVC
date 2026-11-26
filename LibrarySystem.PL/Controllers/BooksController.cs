@@ -78,6 +78,84 @@ namespace LibrarySystem.PL.Controllers
         public async Task<IActionResult> Details(int? id)
             => await BookControllerHandlerAsync(id, nameof(Details));
 
+        [HttpGet]
+        public async Task<IActionResult> Edit(int? id)
+            => await BookControllerHandlerAsync(id, nameof(Edit));
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit([FromRoute] int id, BookViewModel bookVM)
+        {
+            if (id != bookVM.Id)
+                return BadRequest();
+
+            if (bookVM.CoverImage is not null && !DocumentSettings.IsValidImage(bookVM.CoverImage))
+                ModelState.AddModelError(nameof(bookVM.CoverImage), "Only jpg, png or webp images up to 2 MB.");
+
+            if (ModelState.IsValid)
+            {
+                var oldImageName = bookVM.CoverImageName;
+
+                if (bookVM.CoverImage is not null)
+                    bookVM.CoverImageName = DocumentSettings.UploadFile(bookVM.CoverImage, ImagesFolder);
+
+                var book = _mapper.Map<BookViewModel, Book>(bookVM);
+                var result = await _bookService.UpdateAsync(book);
+
+                if (result.Succeeded)
+                {
+                    // new image saved => remove the old one from wwwroot
+                    if (bookVM.CoverImage is not null && oldImageName is not null)
+                        DocumentSettings.DeleteFile(oldImageName, ImagesFolder);
+
+                    return RedirectToAction(nameof(Index));
+                }
+
+                if (bookVM.CoverImage is not null && bookVM.CoverImageName is not null)
+                    DocumentSettings.DeleteFile(bookVM.CoverImageName, ImagesFolder);
+                bookVM.CoverImageName = oldImageName;
+
+                ModelState.AddModelError(string.Empty, result.Error!);
+            }
+
+            await LoadAuthorsAsync();
+            return View(bookVM);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int? id)
+            => await BookControllerHandlerAsync(id, nameof(Delete));
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmDelete(int? id)
+        {
+            if (!id.HasValue)
+                return BadRequest();
+
+            var result = await _bookService.DeleteAsync(id.Value);
+
+            if (!result.Succeeded || result.Data is null)
+                return NotFound();
+
+            var book = result.Data;
+
+            try
+            {
+                if (book.CoverImageName is not null)
+                    DocumentSettings.DeleteFile(book.CoverImageName, ImagesFolder);
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                // the book is deleted but the image file couldn't be removed
+                ModelState.AddModelError(string.Empty, ex.Message);
+            }
+
+            return View(_mapper.Map<BookViewModel>(book));
+        }
+
         private async Task<IActionResult> BookControllerHandlerAsync(int? id, string viewName)
         {
             if (!id.HasValue)
@@ -87,6 +165,9 @@ namespace LibrarySystem.PL.Controllers
 
             if (!result.Succeeded || result.Data is null)
                 return NotFound();
+
+            if (viewName == nameof(Edit))
+                await LoadAuthorsAsync();
 
             var bookVM = _mapper.Map<BookViewModel>(result.Data);
 

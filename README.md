@@ -1,11 +1,11 @@
-# Session 5 - File Upload + Partial Views
+# Session 6 - Edit / Delete with files + Error pages
 
-Builds on Session 4 and adds:
-- Utilities/DocumentSettings: upload / delete files in wwwroot/Files/Images (jpg, png, webp, max 2 MB)
-- Books Create with cover image + authors drop down (SelectList in ViewBag)
-- Books Details
-- Partial views: CreateEditPartial, DetailsDeletePartial
-- Cover image in the books table
+Builds on Session 5 and adds:
+- Books Edit (new image replaces the old one and the old file is deleted)
+- Books Delete (the cover file is deleted too)
+- Error handling: UseExceptionHandler("/Home/ServerError") + UseStatusCodePagesWithReExecute("/Home/StatusCode")
+- NotFound (404) and InternalServerError (500) views
 
 ## Run
 `Update-Database` then run LibrarySystem.PL
+(the 500 page shows in Production, in Development you get the developer exception page)
